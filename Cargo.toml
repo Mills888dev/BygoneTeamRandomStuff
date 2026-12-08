@@ -1,0 +1,20 @@
+[package]
+name = "reupdater"
+version = "1.0.0"
+edition = "2021"
+
+[dependencies]
+eframe = { version = "0.31", default-features = false, features = ["glow", "default_fonts", "x11", "wayland"] }
+ureq = { version = "2.12", default-features = false, features = ["native-tls", "json"] }
+native-tls = "0.2"
+serde_json = "1"
+sha1 = "0.10"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+rfd = "0.15"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
